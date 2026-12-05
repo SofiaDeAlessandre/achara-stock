@@ -90,6 +90,7 @@ input, select {
   font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line);
   border-radius: 10px; padding: 10px 12px; outline: none; width: 100%;
 }
+input::placeholder { color: #c4b2a3; opacity: 1; }
 input:focus, select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-soft); }
 input.big { font-size: 20px; padding: 14px 16px; }
 input.code { text-transform: uppercase; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; font-weight: 600; }
@@ -199,3 +200,82 @@ td.num, th.num { white-space: nowrap; }
 .result .code-tag { justify-self: start; }
 .qty { align-self: flex-start; }
 td.muted.small { white-space: nowrap; }
+
+/* Celular y tablet ---------------------------------------------------- */
+@media (max-width: 860px) {
+  body { min-width: 0; font-size: 15px; }
+  .app { grid-template-columns: 1fr; }
+  .sidebar {
+    position: sticky; top: 0; z-index: 20; height: auto; flex-direction: row; align-items: center;
+    gap: 8px; padding: 8px 10px; border-right: none; border-bottom: 1px solid #f3dcc6;
+    background: linear-gradient(90deg, #fff6ec, #fbe7d3);
+  }
+  .brand { margin: 0; flex: none; }
+  .brand img { width: 40px; height: 40px; box-shadow: 0 0 0 2px rgba(255,255,255,.8); }
+  .brand small, .sidebar .spacer, .sidebar .who { display: none; }
+  .nav { display: flex; gap: 2px; overflow-x: auto; flex: 1; min-width: 0; scrollbar-width: none; }
+  .app > * { min-width: 0; }
+  .main { overflow-x: hidden; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { padding: 8px 10px; white-space: nowrap; font-size: 14px; gap: 6px; }
+  .sidebar button.link { padding: 8px 4px; font-size: 12px; white-space: nowrap; flex: none; }
+  .main { padding: 16px 14px 48px; }
+  .demo-banner { flex-direction: column; align-items: flex-start; }
+  .page-head { flex-direction: column; align-items: stretch; margin-bottom: 16px; }
+  .page-head .row { flex-wrap: wrap; }
+  .page-head .row .btn { flex: 1; }
+  h1 { font-size: 30px; }
+  .grid-2, .grid-main { grid-template-columns: 1fr; }
+  .grid-main > div > .card:first-child, .grid-2 > .card + .card, .grid-main > .card + .card, .grid-main > div + div { margin-top: 0; }
+  .grid-2, .grid-main { gap: 16px; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { padding: 12px 14px; }
+  .tile .value { font-size: 20px; }
+  .card { padding: 16px; }
+  .card-head { flex-wrap: wrap; }
+  .form-grid, .form-grid.two { grid-template-columns: 1fr; }
+  .form-actions { flex-direction: column; align-items: stretch; }
+  .result { grid-template-columns: auto 1fr; gap: 6px 12px; }
+  .result > :nth-child(3) { justify-self: start; }
+  .result > :nth-child(4) { justify-self: end; }
+  .segmented { overflow-x: auto; max-width: 100%; }
+  .segmented button { white-space: nowrap; }
+  .row.wrap > div { width: 100% !important; min-width: 0 !important; }
+  td, th { padding: 9px 8px; }
+  .code-tag.xl { font-size: 22px; }
+  .page-head .row .code-tag.xl + h1 { font-size: 24px; }
+  .page-head .row:has(.code-tag.xl) { flex-direction: column; align-items: flex-start; }
+  .toast { left: 12px; right: 12px; bottom: 12px; }
+  .login .card { width: calc(100vw - 32px); max-width: 380px; padding: 24px; }
+  .login img { width: 120px; height: 120px; }
+}
+@media (max-width: 860px) {
+  label.field { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; }
+  label.field > :not(.hint) { grid-column: 1 / -1; }
+  label.field .hint { justify-self: start; }
+}
+@media (max-width: 860px) {
+  /* Productos: en celular se ve código, nombre, stock y precio */
+  table:has(th.sortable) th:nth-child(4), table:has(th.sortable) td:nth-child(4),
+  table:has(th.sortable) th:nth-child(6), table:has(th.sortable) td:nth-child(6),
+  table:has(th.sortable) th:nth-child(7), table:has(th.sortable) td:nth-child(7) { display: none; }
+  /* Reportes: producto, invertido, ventas y ganancia */
+  table:has(tfoot) th:nth-child(2), table:has(tfoot) td:nth-child(2),
+  table:has(tfoot) th:nth-child(4), table:has(tfoot) td:nth-child(4),
+  table:has(tfoot) th:nth-child(7), table:has(tfoot) td:nth-child(7) { display: none; }
+  table:has(tfoot) td:first-child .code-tag { display: block; width: fit-content; margin-bottom: 4px; }
+  table { font-size: 14px; }
+}
+@media (max-width: 860px) {
+  .grid-2, .grid-main { grid-template-columns: minmax(0, 1fr); }
+  .card { overflow-x: auto; }
+  th { white-space: normal; font-size: 11px; letter-spacing: .02em; }
+  table { font-size: 13px; }
+  td .code-tag { font-size: 12px; padding: 2px 6px; }
+  .code-preview { flex-direction: column; align-items: stretch; gap: 10px; }
+  .code-preview > div { width: 100% !important; }
+}
+@media (max-width: 860px) {
+  td, th { padding: 8px 5px; }
+  .card { padding: 14px 12px; }
+}
